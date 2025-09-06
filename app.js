@@ -1,5 +1,5 @@
 require("dotenv").config();
-const mongoose = require("mongoose");
+const mongoose= require("mongoose");
 const express = require("express");
 const bodyParser = require("body-parser");
 const cookieParser = require("cookie-parser");
@@ -15,12 +15,12 @@ const app = express();
 //DB Connection
 mongoose
    .connect(process.env.DATABASE, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-      useCreateIndex: true,
    })
    .then(() => {
       console.log("DB CONNECTED");
+   })
+   .catch(() => {
+      console.log("DB CONNECTION FAILED");
    });
 
 //Middlewares
@@ -38,7 +38,10 @@ app.use("/api", orderRoutes);
 app.use("/api", stripeRoutes);
 
 //PORT
-const port = process.env.PORT || 8000;
+const port = process.env.PORT || 3000;
+app.get("/", (req, res) => {
+   res.send("Hello World this is Aditya here");
+});
 //Server Run Check
 app.listen(port, () => {
    console.log(`App is running on port number ${port}`);

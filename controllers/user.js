@@ -1,24 +1,44 @@
 const User = require("../models/user");
 const Order = require("../models/order");
 
-exports.getUserById = (req, res, next, id) => {
-   User.findById(id).exec((err, user) => {
-      if (err || !user) {
+exports.getUserById =async (req, res, next, id) => {
+   try {
+      const user = await User.findById(id);
+      if (!user) {
          return res.status(400).json({
             error: "User not found in DB",
          });
       }
       req.profile = user;
       next();
-   });
+   } catch (error) {
+      return res.status(500).json({
+         error: "Internal Server Error"
+      });
+   }
 };
 
-exports.getUser = (req, res) => {
-   req.profile.salt = undefined;
-   req.profile.encrypted_password = undefined;
-   req.profile.createdAt = undefined;
-   req.profile.updatedAt = undefined;
-   return res.json(req.profile);
+exports.getUser =async (req, res) => {
+   try {
+      const {userId}=req.params;
+      const user = await User.findById(userId);
+      if (!user) {
+         return res.status(400).json({
+            error: "User not found in DB",
+         });
+      }
+      // req.profile.salt = undefined;
+      // req.profile.encrypted_password = undefined;
+      // req.profile.createdAt = undefined;
+      // req.profile.updatedAt = undefined;
+      // return res.json(req.profile);
+      return res.json(user);
+   } catch (error) {
+      return res.status(500).json({
+         error: "Internal Server Error"
+      });
+   }
+
 };
 
 exports.updateUser = (req, res) => {
@@ -81,3 +101,13 @@ exports.pushOrderInPurchaseList = (res, req, next) => {
       }
    );
 };
+exports.getAllUsers = async (req, res) => {
+   try {
+      const users = await User.find();
+      return res.json(users);
+   } catch (error) {
+      return res.status(500).json({
+         error: "Internal Server Error"
+      });
+   }
+}

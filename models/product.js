@@ -33,8 +33,9 @@ const productSchema = new mongoose.Schema(
          default: 0,
       },
       product_image: {
-         data: Buffer,
-         contentType: String,
+         type:String,
+         // data: Buffer,
+         // contentType: String,
       },
    },
    { timestamps: true }

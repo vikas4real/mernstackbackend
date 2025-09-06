@@ -1,32 +1,35 @@
 {
   "name": "projectback",
   "version": "1.0.0",
-  "description": "",
   "main": "app.js",
   "scripts": {
-            "start": "node app.js",
-            "dev": "nodemon app.js"
-         },
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "body-parser": "^1.19.0",
-    "cookie-parser": "^1.4.4",
+    "body-parser": "^2.2.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "express-jwt": "^5.3.1",
-    "express-validator": "^6.2.0",
-    "formidable": "^1.2.1",
-    "i": "^0.3.6",
-    "jsonwebtoken": "^8.5.1",
-    "lodash": "^4.17.15",
-    "mongoose": "^5.7.7",
-    "morgan": "^1.9.1",
-    "nodemon": "^1.19.4",
-    "npm": "^6.13.0",
-    "stripe": "^8.148.0",
-    "uuid": "^3.3.3"
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "express-jwt": "^7.7.8",
+    "express-validator": "^7.2.1",
+    "formidable": "^3.5.4",
+    "i": "^0.3.7",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "mongoose": "^8.18.0",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2",
+    "npm": "^11.6.0",
+    "stripe": "^18.5.0",
+    "uuid": "^11.1.0"
+  },
+  "description": "",
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }

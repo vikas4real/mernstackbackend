@@ -1,68 +1,93 @@
 const Category = require("../models/category");
 
-exports.getCategoryById = (req, res, next, id) => {
-   Category.findById(id).exec((err, ctgry) => {
-      if (err) {
-         return res.status(400).json({
-            error: "Category not found in DataBase",
+exports.getCategoryById =async(req, res, next, id) => {
+   try {
+      const category = await Category.findById(id);
+      if (!category) {
+         return res.status(404).json({
+            error: "Category not found",
          });
       }
-      req.category = ctgry;
+      req.category = category;
       next();
-   });
+   } catch (error) {
+      return res.status(500).json({
+         error: "Internal Server Error",
+      });
+   }
 };
 
-exports.createCategory = (req, res) => {
-   const category = new Category(req.body);
-   category.save((err, category) => {
-      if (err) {
-         return res.status(400).json({
-            error: "Not able to save category in Database",
-         });
-      }
-      res.json({ category });
-   });
+
+exports.createCategory = async (req, res) => {
+   try {
+      const category = new Category(req.body);
+      const savedCategory = await category.save();
+      res.json({ category: savedCategory });
+   } catch (error) {
+      return res.status(400).json({
+         error: "Not able to save category in Database",
+      });
+   }
 };
 
 exports.getCategory = (req, res) => {
    return res.json(req.category);
 };
 
-exports.getAllCategories = (req, res) => {
-   Category.find().exec((err, categories) => {
-      if (err) {
-         return res.status(400).json({
-            error: "There are no Categories",
-         });
-      }
-      res.json(categories);
-   });
+exports.getCategory = (req, res) => {
+   return res.json(req.category);
 };
 
-exports.updateCategory = (req, res) => {
+exports.getAllCategories = async (req, res) => {
+   try {
+      const categories = await Category.find();
+      res.json(categories);
+   } catch (error) {
+      return res.status(400).json({
+         error: "There are no Categories",
+      });
+   }
+};
+
+
+exports.updateCategory = async (req, res) => {
    const category = req.category;
    category.name = req.body.name;
-   category.save((err, updatedCategory) => {
-      if (err) {
-         console.log(err);
-         return res.status(400).json({
-            error: "Not able to Update Category",
-         });
-      }
+   try {
+      const updatedCategory = await category.save();
       res.json(updatedCategory);
-   });
+   } catch (error) {
+      return res.status(400).json({
+         error: "Not able to Update Category",
+      });
+   }
 };
 
-exports.deleteCategory = (req, res) => {
+exports.deleteCategory = async (req, res) => {
    const category = req.category;
-   category.remove((err, deletedcategory) => {
-      if (err) {
-         return res.status(400).json({
-            error: "Not able to delete category",
-         });
-      }
+   try {
+      await category.remove();
       res.json({
-         message: `Successfully deleted ${deletedcategory.name} category`,
+         message: `Successfully deleted ${category.name} category`,
       });
-   });
+   } catch (error) {
+      return res.status(400).json({
+         error: "Not able to delete category",
+      });
+   }
 };
+
+exports.deleteCategory = async (req, res) => {
+   const category = req.category;
+   try {
+      await category.remove();
+      res.json({
+         message: `Successfully deleted ${category.name} category`,
+      });
+   } catch (error) {
+      return res.status(400).json({
+         error: "Not able to delete category",
+      });
+   }
+};
+

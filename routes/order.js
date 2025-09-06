@@ -19,6 +19,7 @@ router.param("userId", getUserById);
 router.param("orderId", getOrderById);
 
 //actual routes
+// Customer Routes
 router.post(
    "/order/create/:userId",
    isSignedIn,
@@ -27,6 +28,10 @@ router.post(
    updateStock,
    createOrder
 );
+router.get("/:userId/orders", isSignedIn, isAuthenticated, getAllUserOrders);
+
+
+//Admin routes
 
 router.get(
    "/:userId/order/all",
@@ -35,8 +40,6 @@ router.get(
    isAdmin,
    getAllOrders
 );
-
-router.get("/:userId/orders", isSignedIn, isAuthenticated, getAllUserOrders);
 
 router.get(
    "/order/status/:userId",
